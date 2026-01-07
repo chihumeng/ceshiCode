@@ -30,7 +30,7 @@ mybatis-plus:
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
 
 server:
-  port: 0314
+  port: 314
   servlet:
     context-path: /exam-system
 
