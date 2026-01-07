@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>考试中 - 计算机等级考试在线题库系统</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .exam-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #dee2e6;
+        }
+        .timer {
+            font-size: 24px;
+            font-weight: bold;
+            color: #dc3545;
+        }
+        .question {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .question-number {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #0d6efd;
+        }
+        .options {
+            margin-top: 15px;
+        }
+        .option-item {
+            margin-bottom: 10px;
+        }
+        .btn-submit {
+            width: 100%;
+            height: 50px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <div class="exam-container">
+        <div class="header">
+            <h2 th:text="${paper.name}"></h2>
+            <div class="row mt-3">
+                <div class="col-md-6">
+                    <div class="d-flex align-items-center">
+                        <span class="me-2">考试时间剩余：</span>
+                        <div class="timer" id="timer"></div>
+                    </div>
+                </div>
+                <div class="col-md-6 text-end">
+                    <span class="badge bg-primary me-2">总分：[[${paper.totalScore}]]</span>
+                    <span class="badge bg-info">题目数：[[${paperQuestions.size()}]]</span>
+                </div>
+            </div>
+        </div>
+        
+        <form id="examForm" th:action="@{/exam/submit}" method="post">
+            <input type="hidden" name="examRecordId" th:value="${examRecordId}">
+            <input type="hidden" name="paperId" th:value="${paper.id}">
+            
+            <div th:each="paperQuestion, iter : ${paperQuestions}">
+                <div class="question">
+                    <div class="question-number">第[[${iter.count}]]题 ([[${paperQuestion.score}]]分)</div>
+                    <div th:text="${paperQuestion.question.content}"></div>
+                    
+                    <!-- 选择题选项 -->
+                    <div class="options" th:if="${paperQuestion.question.type == 0 or paperQuestion.question.type == 1}">
+                        <div class="option-item">
+                            <input 
+                                type="radio" 
+                                th:id="'option_' + ${paperQuestion.question.id} + '_A'"
+                                th:name="'question_' + ${paperQuestion.question.id}"
+                                value="A"
+                                th:if="${paperQuestion.question.type == 0}">
+                            <input 
+                                type="checkbox" 
+                                th:id="'option_' + ${paperQuestion.question.id} + '_A'"
+                                th:name="'question_' + ${paperQuestion.question.id}"
+                                value="A"
+                                th:if="${paperQuestion.question.type == 1}">
+                            <label 
+                                th:for="'option_' + ${paperQuestion.question.id} + '_A'"
+                                class="ms-2">
+                                A、[[${paperQuestion.question.optionA}]]
+                            </label>
+                        </div>
+                        <div class="option-item">
+                            <input 
+                                type="radio" 
+                                th:id="'option_' + ${paperQuestion.question.id} + '_B'"
+                                th:name="'question_' + ${paperQuestion.question.id}"
+                                value="B"
+                                th:if="${paperQuestion.question.type == 0}">
+                            <input 
+                                type="checkbox" 
+                                th:id="'option_' + ${paperQuestion.question.id} + '_B'"
+                                th:name="'question_' + ${paperQuestion.question.id}"
+                                value="B"
+                                th:if="${paperQuestion.question.type == 1}">
+                            <label 
+                                th:for="'option_' + ${paperQuestion.question.id} + '_B'"
+                                class="ms-2">
+                                B、[[${paperQuestion.question.optionB}]]
+                            </label>
+                        </div>
+                        <div class="option-item">
+                            <input 
+                                type="radio" 
+                                th:id="'option_' + ${paperQuestion.question.id} + '_C'"
+                                th:name="'question_' + ${paperQuestion.question.id}"
+                                value="C"
+                                th:if="${paperQuestion.question.type == 0}">
+                            <input 
+                                type="checkbox" 
+                                th:id="'option_' + ${paperQuestion.question.id} + '_C'"
+                                th:name="'question_' + ${paperQuestion.question.id}"
+                                value="C"
+                                th:if="${paperQuestion.question.type == 1}">
+                            <label 
+                                th:for="'option_' + ${paperQuestion.question.id} + '_C'"
+                                class="ms-2">
+                                C、[[${paperQuestion.question.optionC}]]
+                            </label>
+                        </div>
+                        <div class="option-item">
+                            <input 
+                                type="radio" 
+                                th:id="'option_' + ${paperQuestion.question.id} + '_D'"
+                                th:name="'question_' + ${paperQuestion.question.id}"
+                                value="D"
+                                th:if="${paperQuestion.question.type == 0}">
+                            <input 
+                                type="checkbox" 
+                                th:id="'option_' + ${paperQuestion.question.id} + '_D'"
+                                th:name="'question_' + ${paperQuestion.question.id}"
+                                value="D"
+                                th:if="${paperQuestion.question.type == 1}">
+                            <label 
+                                th:for="'option_' + ${paperQuestion.question.id} + '_D'"
+                                class="ms-2">
+                                D、[[${paperQuestion.question.optionD}]]
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- 填空题 -->
+                    <div class="options" th:if="${paperQuestion.question.type == 2}">
+                        <input 
+                            type="text" 
+                            class="form-control"
+                            th:name="'question_' + ${paperQuestion.question.id}"
+                            placeholder="请输入答案">
+                    </div>
+                    
+                    <!-- 简答题 -->
+                    <div class="options" th:if="${paperQuestion.question.type == 3}">
+                        <textarea 
+                            class="form-control"
+                            th:name="'question_' + ${paperQuestion.question.id}"
+                            rows="5"
+                            placeholder="请输入答案"></textarea>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-4">
+                <button type="submit" class="btn btn-primary btn-submit" onclick="return confirm('确定要提交试卷吗？提交后将无法修改答案！')">提交试卷</button>
+            </div>
+        </form>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // 倒计时功能
+        function startTimer(duration, display) {
+            var timer = duration, minutes, seconds;
+            var interval = setInterval(function () {
+                minutes = parseInt(timer / 60, 10);
+                seconds = parseInt(timer % 60, 10);
+                
+                minutes = minutes < 10 ? "0" + minutes : minutes;
+                seconds = seconds < 10 ? "0" + seconds : seconds;
+                
+                display.textContent = minutes + ":" + seconds;
+                
+                if (--timer < 0) {
+                    clearInterval(interval);
+                    alert("考试时间结束，自动提交试卷！");
+                    document.getElementById("examForm").submit();
+                }
+            }, 1000);
+        }
+        
+        // 考试时长（秒）
+        var examDuration = [[${paper.examTime}]] * 60;
+        var display = document.querySelector('#timer');
+        startTimer(examDuration, display);
+        
+        // 自动保存答案（可选功能）
+        function saveAnswers() {
+            // 这里可以实现自动保存答案的功能
+            console.log("答案已自动保存");
+        }
+        
+        // 每隔30秒自动保存一次
+        setInterval(saveAnswers, 30000);
+    </script>
+</body>
+</html>
