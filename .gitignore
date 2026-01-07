@@ -22,6 +22,7 @@ logs/
 # Database
 *.sql
 *.dump
+!database.sql
 
 # Runtime data
 pids
