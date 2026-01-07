@@ -1,0 +1,57 @@
+# Maven Ignore
+/target/
+/.mvn/
+/mvnw
+/mvnw.cmd
+
+# IDE Ignore
+/.idea/
+/.vscode/
+*.swp
+*.swo
+*~
+
+# OS Ignore
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+
+# Database
+*.sql
+*.dump
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Build outputs
+build/
+out/
+
+# Dependency directories
+node_modules/
+jspm_packages/
+
+# Editor directories and files
+.idea/
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Temporary files
+*.tmp
+*.temp
+.cache/
