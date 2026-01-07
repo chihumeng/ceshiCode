@@ -34,13 +34,14 @@ server:
   servlet:
     context-path: /exam-system
 
-springfox:
-  documentation:
-    swagger-ui:
-      enabled: true
-      path: /swagger-ui.html
-    open-api:
-      enabled: true
+# Swagger 配置暂时注释掉以解决Spring Boot 2.7.x兼容性问题
+# springfox:
+#   documentation:
+#     swagger-ui:
+#       enabled: true
+#       path: /swagger-ui.html
+#     open-api:
+#       enabled: true
 
 logging:
   level:

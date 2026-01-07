@@ -5,6 +5,13 @@
     "version": "0.2.0",
     "configurations": [
         {
+            "type": "java",
+            "name": "ExamSystemApplication",
+            "request": "launch",
+            "mainClass": "com.example.examsystem.ExamSystemApplication",
+            "projectName": "exam-system"
+        },
+        {
             "name": "Attach to Edge",
             "port": 9222,
             "request": "attach",

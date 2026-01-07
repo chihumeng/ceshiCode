@@ -1,4 +1,4 @@
-﻿package com.example.examsystem;
+package com.example.examsystem;
 
 import org.mybatis.spring.annotation.MapperScan;
 import org.springframework.beans.factory.annotation.Value;

@@ -27,6 +27,12 @@
     </properties>
 
     <dependencies>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+
         <!-- Spring Boot Starters -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -67,12 +73,12 @@
             <version>${mybatis-plus.version}</version>
         </dependency>
 
-        <!-- Swagger -->
-        <dependency>
+        <!-- Swagger 暂时注释掉以解决Spring Boot 2.7.x兼容性问题 -->
+        <!--<dependency>
             <groupId>io.springfox</groupId>
             <artifactId>springfox-boot-starter</artifactId>
             <version>${swagger.version}</version>
-        </dependency>
+        </dependency>-->
 
         <!-- Lombok -->
         <dependency>

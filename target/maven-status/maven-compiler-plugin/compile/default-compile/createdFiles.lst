@@ -2,7 +2,6 @@ com\example\examsystem\entity\PaperQuestion.class
 com\example\examsystem\mapper\ExamRecordMapper.class
 com\example\examsystem\service\UserService.class
 com\example\examsystem\service\PaperService.class
-com\example\examsystem\config\SwaggerConfig.class
 com\example\examsystem\service\impl\CategoryServiceImpl.class
 com\example\examsystem\controller\CategoryController.class
 com\example\examsystem\service\QuestionService.class
@@ -15,7 +14,6 @@ com\example\examsystem\service\impl\QuestionServiceImpl.class
 com\example\examsystem\mapper\PaperMapper.class
 com\example\examsystem\service\AnswerRecordService.class
 com\example\examsystem\service\CategoryService.class
-com\example\examsystem\ExamSystemApplication.class
 com\example\examsystem\service\ExamRecordService.class
 com\example\examsystem\controller\UserController.class
 com\example\examsystem\config\SecurityConfig.class
