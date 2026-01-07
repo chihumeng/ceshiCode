@@ -73,4 +73,23 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         user.setUpdateTime(new Date());
         return updateById(user);
     }
+
+    @Override
+    public boolean updatePassword(Long userId, String oldPassword, String newPassword) {
+        // 获取用户信息
+        User user = getById(userId);
+        if (user == null) {
+            return false;
+        }
+        
+        // 验证旧密码是否正确
+        if (!passwordEncoder.matches(oldPassword, user.getPassword())) {
+            return false;
+        }
+        
+        // 更新密码
+        user.setPassword(passwordEncoder.encode(newPassword));
+        user.setUpdateTime(new Date());
+        return updateById(user);
+    }
 }

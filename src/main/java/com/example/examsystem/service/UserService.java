@@ -32,4 +32,6 @@ public interface UserService extends IService<User> {
      * @return 重置结果
      */
     boolean resetPassword(Long userId, String newPassword);
+
+    boolean updatePassword(Long userId, String oldPassword, String newPassword);
 }
