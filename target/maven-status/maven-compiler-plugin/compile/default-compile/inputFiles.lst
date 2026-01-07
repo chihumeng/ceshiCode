@@ -3,6 +3,7 @@ E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\service\UserDetailsSer
 E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\controller\PaperController.java
 E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\controller\QuestionController.java
 E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\service\impl\UserServiceImpl.java
+E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\controller\api\ExamApiController.java
 E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\service\PaperService.java
 E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\config\SwaggerConfig.java
 E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\mapper\ExamRecordMapper.java
@@ -12,6 +13,7 @@ E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\controller\ExamControl
 E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\ExamSystemApplication.java
 E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\mapper\QuestionMapper.java
 E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\entity\PaperQuestion.java
+E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\entity\ApiResponse.java
 E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\entity\User.java
 E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\service\impl\CategoryServiceImpl.java
 E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\service\impl\ExamRecordServiceImpl.java
@@ -22,9 +24,12 @@ E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\mapper\PaperQuestionMa
 E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\mapper\AnswerRecordMapper.java
 E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\service\CategoryService.java
 E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\config\SecurityConfig.java
+E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\controller\api\CategoryApiController.java
 E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\mapper\UserMapper.java
 E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\service\UserService.java
 E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\entity\AnswerRecord.java
+E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\controller\api\QuestionApiController.java
+E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\controller\api\UserApiController.java
 E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\mapper\PaperMapper.java
 E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\service\impl\PaperServiceImpl.java
 E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\entity\Paper.java

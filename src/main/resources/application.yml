@@ -11,13 +11,10 @@ spring:
     port: 6379
     password:
     database: 0
-  thymeleaf:
-    prefix: classpath:/templates/
-    suffix: .html
-    mode: HTML5
-    encoding: UTF-8
-    cache: false
   mvc:
+    view:
+      prefix: /WEB-INF/views/
+      suffix: .jsp
     static-path-pattern: /static/**
     pathmatch:
       matching-strategy: ant_path_matcher
