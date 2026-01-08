@@ -1,21 +1,16 @@
 spring:
   application:
-    name: exam-system
+    name: exam_system
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
     url: jdbc:mysql://localhost:3306/exam_system?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai
     username: root
     password: 200314
-  redis:
-    host: localhost
-    port: 6379
-    password:
-    database: 0
+
   mvc:
     view:
       prefix: /WEB-INF/views/
       suffix: .jsp
-    static-path-pattern: /static/**
     pathmatch:
       matching-strategy: ant_path_matcher
 
@@ -29,7 +24,7 @@ mybatis-plus:
 server:
   port: 314
   servlet:
-    context-path: /exam-system
+    context-path: /exam_system
 
 # Swagger 配置暂时注释掉以解决Spring Boot 2.7.x兼容性问题
 # springfox:

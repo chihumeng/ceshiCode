@@ -9,7 +9,7 @@
             "name": "ExamSystemApplication",
             "request": "launch",
             "mainClass": "com.example.examsystem.ExamSystemApplication",
-            "projectName": "exam-system"
+            "projectName": "exam_system"
         },
         {
             "name": "Attach to Edge",
