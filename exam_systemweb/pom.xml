@@ -7,10 +7,13 @@
     <groupId>com.example</groupId>
     <artifactId>exam_system</artifactId>
     <version>1.0.0</version>
-    <packaging>war</packaging>
+    <packaging>pom</packaging>
 
     <name>exam_system</name>
     <description>计算机等级考试在线题库系统</description>
+    <modules>
+        <module>exam_systemweb</module>
+    </modules>
 
     <parent>
         <groupId>org.springframework.boot</groupId>
