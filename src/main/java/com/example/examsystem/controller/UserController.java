@@ -92,7 +92,7 @@ public class UserController {
         // 验证新密码和确认密码是否一致
         if (!newPassword.equals(confirmPassword)) {
             model.addAttribute("error", "新密码和确认密码不一致");
-            return "user/password";
+            return "user_password";
         }
 
         // 获取当前登录用户
@@ -103,7 +103,7 @@ public class UserController {
         // 验证旧密码是否正确
         if (!passwordEncoder.matches(oldPassword, user.getPassword())) {
             model.addAttribute("error", "旧密码错误");
-            return "user/password";
+            return "user_password";
         }
 
         // 更新密码

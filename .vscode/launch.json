@@ -23,6 +23,16 @@
             "request": "launch",
             "name": "Open exam_exam.html",
             "file": "e:\\ceshiAIcode\\ceshi\\src\\main\\resources\\templates\\exam_exam.html"
+        },
+        {
+            "type": "java",
+            "name": "Spring Boot-ExamSystemApplication<exam-system>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.example.examsystem.ExamSystemApplication",
+            "projectName": "exam-system",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
         }
     ]
 }
