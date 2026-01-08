@@ -18,10 +18,7 @@ public class ExamSystemApplication {
         SpringApplication.run(ExamSystemApplication.class, args);  
     }
 
-    @Bean
-    public PasswordEncoder passwordEncoder() {
-        return new BCryptPasswordEncoder();
-    }
+
     
     @Bean
     public ApplicationRunner applicationRunner(@Value("${server.port}") String port,

@@ -7,12 +7,15 @@ spring:
     username: root
     password: 200314
 
+
   mvc:
     view:
       prefix: /WEB-INF/views/
       suffix: .jsp
     pathmatch:
-      matching-strategy: ant_path_matcher
+      # 配置策略
+      matching-strategy: ant-path-matcher
+
 
 mybatis-plus:
   mapper-locations: classpath*:mapper/**/*.xml
@@ -22,7 +25,7 @@ mybatis-plus:
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
 
 server:
-  port: 314
+  port: 8080
   servlet:
     context-path: /exam_system
 
@@ -35,7 +38,22 @@ server:
 #     open-api:
 #       enabled: true
 
+# 配置mybatis-plus打印sql日志
 logging:
   level:
-    com.example.examsystem: debug
-    org.springframework.security: debug
+    root: INFO
+    chm: DEBUG
+    chm.s.m.StatisticsMapper: INFO
+    chm.com.mapper.TelcdrInfoMapper: INFO
+    chm.shop.mapper.OrderMapper.selectCount: INFO
+    org.springframework: warn
+    org.apache: warn
+    com.baomidou.mybatisplus: INFO
+  file:
+    path: target/
+    file: target/dataworkms.log
+    max-size: 10MB
+  pattern:
+    file: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n"
+
+

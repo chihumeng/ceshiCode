@@ -9,6 +9,8 @@ import com.example.examsystem.service.AnswerRecordService;
 import com.example.examsystem.service.ExamRecordService;
 import com.example.examsystem.service.PaperService;
 import com.example.examsystem.service.QuestionService;
+import com.example.examsystem.service.UserService;
+import com.example.examsystem.entity.User;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Controller;
@@ -36,12 +38,20 @@ public class ExamController {
 
     @Resource
     private AnswerRecordService answerRecordService;
+    
+    @Resource
+    private UserService userService;
 
     // 考试列表页面
     @GetMapping("/list")
     public String list(Model model) {
         List<Paper> papers = paperService.getAllPapers();
-        List<ExamRecord> examRecords = examRecordService.getExamRecordsByUserId(1L); // 临时使用1L作为用户ID
+        
+        // 获取当前登录用户ID
+        Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        String username = ((UserDetails) principal).getUsername();
+        User user = userService.findByUsername(username);
+        List<ExamRecord> examRecords = examRecordService.getExamRecordsByUserId(user.getId());
         
         // 计算每个试卷的题目数量
         Map<Long, Integer> questionCountMap = new HashMap<>();
@@ -62,9 +72,8 @@ public class ExamController {
         // 获取当前登录用户ID
         Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
         String username = ((UserDetails) principal).getUsername();
-        
-        // 这里需要从UserService中获取用户ID，暂时使用1代替
-        Long userId = 1L;
+        User user = userService.findByUsername(username);
+        Long userId = user.getId();
         
         // 开始考试，创建考试记录
         Long examRecordId = examRecordService.startExam(userId, paperId);

@@ -4,7 +4,6 @@ E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\controller\PaperContro
 E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\controller\QuestionController.java
 E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\service\impl\UserServiceImpl.java
 E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\service\PaperService.java
-E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\config\SwaggerConfig.java
 E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\mapper\ExamRecordMapper.java
 E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\service\impl\AnswerRecordServiceImpl.java
 E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\controller\CategoryController.java
@@ -12,7 +11,6 @@ E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\controller\ExamControl
 E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\ExamSystemApplication.java
 E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\mapper\QuestionMapper.java
 E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\entity\PaperQuestion.java
-E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\entity\ApiResponse.java
 E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\entity\User.java
 E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\service\impl\CategoryServiceImpl.java
 E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\service\impl\ExamRecordServiceImpl.java

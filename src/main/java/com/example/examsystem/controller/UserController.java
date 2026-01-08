@@ -22,9 +22,14 @@ public class UserController {
 
     // 登录页面
     @GetMapping("/login")
-    public String login(@RequestParam(value = "error", required = false) String error, Model model) {
+    public String login(@RequestParam(value = "error", required = false) String error,
+                       @RequestParam(value = "logout", required = false) String logout,
+                       Model model) {
         if (error != null) {
             model.addAttribute("error", "用户名或密码错误");
+        }
+        if (logout != null) {
+            model.addAttribute("logout", true);
         }
         return "login";
     }

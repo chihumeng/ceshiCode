@@ -4,7 +4,7 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>注册 - 计算机等级考试在线题库系统</title>
+    <title>注册 - 考试系统</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
         body {
@@ -22,8 +22,7 @@
 </head>
 <body>
     <div class="container register-container">
-        <h2 class="text-center mb-4">计算机等级考试在线题库系统</h2>
-        <h3 class="text-center mb-4">用户注册</h3>
+        <h2 class="text-center mb-4">注册考试系统</h2>
         
         <form action="${pageContext.request.contextPath}/register" method="post">
             <c:if test="${not empty error}">
