@@ -38,6 +38,11 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         // 设置默认角色为学生
         if (user.getRole() == null) {
             user.setRole("student");
+        } else {
+            // 确保数据库中存储的角色没有ROLE_前缀
+            if (user.getRole().startsWith("ROLE_")) {
+                user.setRole(user.getRole().substring(5));
+            }
         }
         // 设置默认状态为启用
         user.setStatus(1);

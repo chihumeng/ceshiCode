@@ -26,14 +26,26 @@ public class QuestionController {
     public String list(@RequestParam(value = "categoryId", required = false) Long categoryId,
                       @RequestParam(value = "difficulty", required = false) Integer difficulty,
                       @RequestParam(value = "type", required = false) Integer type,
+                      @RequestParam(value = "page", defaultValue = "1") Integer page,
+                      @RequestParam(value = "pageSize", defaultValue = "10") Integer pageSize,
                       Model model) {
-        List<Question> questions = questionService.getQuestions(categoryId, difficulty, type);
+        // 使用MyBatis-Plus的分页查询
+        com.baomidou.mybatisplus.extension.plugins.pagination.Page<Question> questionPage = new com.baomidou.mybatisplus.extension.plugins.pagination.Page<>(page, pageSize);
+        com.baomidou.mybatisplus.core.metadata.IPage<Question> resultPage = questionService.getQuestionsPage(questionPage, categoryId, difficulty, type);
+        
         List<Category> categories = categoryService.getAllCategories();
-        model.addAttribute("questions", questions);
+        model.addAttribute("questions", resultPage.getRecords());
         model.addAttribute("categories", categories);
         model.addAttribute("categoryId", categoryId);
         model.addAttribute("difficulty", difficulty);
         model.addAttribute("type", type);
+        
+        // 添加分页信息
+        model.addAttribute("page", resultPage.getCurrent());
+        model.addAttribute("pageSize", resultPage.getSize());
+        model.addAttribute("total", resultPage.getTotal());
+        model.addAttribute("pages", resultPage.getPages());
+        
         return "admin/question/list";
     }
 

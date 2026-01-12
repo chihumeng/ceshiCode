@@ -37,8 +37,12 @@ public class UserDetailsServiceImpl implements UserDetailsService {
 
         // 构建用户权限列表
         List<SimpleGrantedAuthority> authorities = new ArrayList<>();
-        authorities.add(new SimpleGrantedAuthority("ROLE_" + user.getRole().toUpperCase()));
-
+        String role = user.getRole().toUpperCase();
+        // 检查角色是否已经有ROLE_前缀
+        if (!role.startsWith("ROLE_")) {
+            role = "ROLE_" + role;
+        }
+        authorities.add(new SimpleGrantedAuthority(role));
         // 返回Spring Security需要的UserDetails对象
         return org.springframework.security.core.userdetails.User.builder()
                 .username(user.getUsername())

@@ -12,7 +12,7 @@
         <h1 class="mb-4">编辑用户</h1>
         <div class="card">
             <div class="card-body">
-                <form action="/admin/user/edit" method="post">
+                <form action="${pageContext.request.contextPath}/admin/user/edit" method="post">
                     <input type="hidden" name="id" value="${user.id}">
                     <div class="mb-3">
                         <label for="username" class="form-label">用户名</label>
@@ -25,9 +25,9 @@
                     <div class="mb-3">
                         <label for="role" class="form-label">角色</label>
                         <select class="form-select" id="role" name="role" required>
-                            <option value="admin" <c:if test="${user.role == 'admin'}">selected</c:if>>管理员</option>
-                            <option value="teacher" <c:if test="${user.role == 'teacher'}">selected</c:if>>教师</option>
-                            <option value="student" <c:if test="${user.role == 'student'}">selected</c:if>>学生</option>
+                            <option value="ROLE_ADMIN" <c:if test="${user.role == 'ROLE_ADMIN'}">selected</c:if>>管理员</option>
+                            <option value="ROLE_TEACHER" <c:if test="${user.role == 'ROLE_TEACHER'}">selected</c:if>>教师</option>
+                            <option value="ROLE_STUDENT" <c:if test="${user.role == 'ROLE_STUDENT'}">selected</c:if>>学生</option>
                         </select>
                     </div>
                     <div class="mb-3">
@@ -38,7 +38,7 @@
                         </select>
                     </div>
                     <button type="submit" class="btn btn-primary">保存</button>
-                    <a href="/admin/user/list" class="btn btn-secondary">取消</a>
+                    <a href="${pageContext.request.contextPath}/admin/user/list" class="btn btn-secondary">取消</a>
                 </form>
             </div>
         </div>

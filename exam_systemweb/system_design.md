@@ -48,6 +48,7 @@
 - 安全框架：Spring Security
 - 构建工具：Maven
 - API文档：Swagger
+- 代码生成器：MyBatis Plus Generator
 
 ### 2.2 前端技术
 - HTML/CSS/JavaScript

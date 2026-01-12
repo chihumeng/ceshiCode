@@ -34,6 +34,26 @@ public class QuestionServiceImpl extends ServiceImpl<QuestionMapper, Question> i
     }
 
     @Override
+    public com.baomidou.mybatisplus.core.metadata.IPage<Question> getQuestionsPage(com.baomidou.mybatisplus.extension.plugins.pagination.Page<Question> page, Long categoryId, Integer difficulty, Integer type) {
+        QueryWrapper<Question> queryWrapper = new QueryWrapper<>();
+        
+        if (categoryId != null && categoryId != 0) {
+            queryWrapper.eq("category_id", categoryId);
+        }
+        
+        if (difficulty != null && difficulty != 0) {
+            queryWrapper.eq("difficulty", difficulty);
+        }
+        
+        if (type != null && type != 0) {
+            queryWrapper.eq("type", type);
+        }
+        
+        queryWrapper.orderByDesc("create_time");
+        return baseMapper.selectPage(page, queryWrapper);
+    }
+
+    @Override
     public boolean addQuestion(Question question) {
         Date now = new Date();
         question.setCreateTime(now);

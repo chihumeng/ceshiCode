@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
 import java.util.List;
+import java.util.ArrayList;
 
 @Controller
 public class UserController {
@@ -85,6 +86,9 @@ public class UserController {
             List<Menu> menus = menuService.getMenusByRole(user.getRole());
             List<Menu> menuTree = menuService.buildMenuTree(menus);
             model.addAttribute("menus", menuTree);
+        } else {
+            // 处理匿名用户或其他情况
+            model.addAttribute("menus", new ArrayList<>());
         }
         return "index";
     }

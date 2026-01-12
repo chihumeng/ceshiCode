@@ -1,4 +1,5 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -11,7 +12,7 @@
         <h1 class="mb-4">添加试卷</h1>
         <div class="card">
             <div class="card-body">
-                <form action="/admin/paper/add" method="post">
+                <form action="${pageContext.request.contextPath}/admin/paper/add" method="post">
                     <div class="mb-3">
                         <label for="name" class="form-label">试卷名称</label>
                         <input type="text" class="form-control" id="name" name="name" required>
@@ -29,7 +30,7 @@
                         <input type="number" class="form-control" id="examTime" name="examTime" min="1" required>
                     </div>
                     <button type="submit" class="btn btn-primary">保存</button>
-                    <a href="/admin/paper/list" class="btn btn-secondary">取消</a>
+                    <a href="${pageContext.request.contextPath}/admin/paper/list" class="btn btn-secondary">取消</a>
                 </form>
             </div>
         </div>

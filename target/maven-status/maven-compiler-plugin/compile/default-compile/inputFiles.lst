@@ -1,9 +1,11 @@
 E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\mapper\CategoryMapper.java
 E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\controller\PaperController.java
+E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\config\GeneratorConfig.java
 E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\controller\QuestionController.java
 E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\service\impl\UserServiceImpl.java
 E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\controller\MenuController.java
 E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\service\PaperService.java
+E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\config\TestCodeGenerator.java
 E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\mapper\ExamRecordMapper.java
 E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\service\impl\EmailServiceImpl.java
 E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\controller\CategoryController.java
@@ -35,6 +37,7 @@ E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\entity\Question.java
 E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\service\AnswerRecordService.java
 E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\service\UserDetailsServiceImpl.java
 E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\entity\Role.java
+E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\config\CodeGenerator.java
 E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\service\impl\AnswerRecordServiceImpl.java
 E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\mapper\MenuMapper.java
 E:\ceshiAIcode\ceshi\src\main\java\com\example\examsystem\controller\StudentController.java

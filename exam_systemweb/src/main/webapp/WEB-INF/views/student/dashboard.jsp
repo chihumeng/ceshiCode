@@ -1,1 +1,157 @@
-<%@ page contentType="text/html;charset=UTF-8" language="java" %>\n<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>\n<!DOCTYPE html>\n<html lang="zh-CN">\n<head>\n    <meta charset="UTF-8">\n    <title>学生仪表板 - 考试系统</title>\n    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">\n</head>\n<body>\n    <nav class="navbar navbar-expand-lg navbar-light bg-light">\n        <div class="container">\n            <a class="navbar-brand" href="/student/dashboard">考试系统</a>\n            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">\n                <span class="navbar-toggler-icon"></span>\n            </button>\n            <div class="collapse navbar-collapse" id="navbarNav">\n                <ul class="navbar-nav me-auto">\n                    <li class="nav-item">\n                        <a class="nav-link active" aria-current="page" href="/student/dashboard">仪表板</a>\n                    </li>\n                    <li class="nav-item">\n                        <a class="nav-link" href="/student/examHistory">考试历史</a>\n                    </li>\n                    <li class="nav-item">\n                        <a class="nav-link" href="/student/profile">个人资料</a>\n                    </li>\n                </ul>\n                <ul class="navbar-nav">\n                    <li class="nav-item dropdown">\n                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">\n                            ${user.username}\n                        </a>\n                        <ul class="dropdown-menu" aria-labelledby="navbarDropdown">\n                            <li><a class="dropdown-item" href="/student/profile">个人资料</a></li>\n                            <li><hr class="dropdown-divider"></li>\n                            <li><a class="dropdown-item" href="/logout">退出登录</a></li>\n                        </ul>\n                    </li>\n                </ul>\n            </div>\n        </div>\n    </nav>\n    \n    <div class="container mt-5">\n        <h1 class="mb-4">学生仪表板</h1>\n        \n        <!-- 学生信息和统计信息 -->\n        <div class="row mb-5">\n            <div class="col-md-4">\n                <div class="card">\n                    <div class="card-body">\n                        <h5 class="card-title">个人信息</h5>\n                        <p class="card-text">姓名：${user.username}</p>\n                        <p class="card-text">角色：学生</p>\n                    </div>\n                </div>\n            </div>\n            <div class="col-md-8">\n                <div class="row">\n                    <div class="col-md-4">\n                        <div class="card bg-primary text-white">\n                            <div class="card-body">\n                                <h5 class="card-title">总考试次数</h5>\n                                <p class="card-text display-4">${totalExams}</p>\n                            </div>\n                        </div>\n                    </div>\n                    <div class="col-md-4">\n                        <div class="card bg-success text-white">\n                            <div class="card-body">\n                                <h5 class="card-title">通过考试</h5>\n                                <p class="card-text display-4">${passedExams}</p>\n                            </div>\n                        </div>\n                    </div>\n                    <div class="col-md-4">\n                        <div class="card bg-info text-white">\n                            <div class="card-body">\n                                <h5 class="card-title">平均分数</h5>\n                                <p class="card-text display-4">${averageScore}</p>\n                            </div>\n                        </div>\n                    </div>\n                </div>\n            </div>\n        </div>\n        \n        <!-- 可用试卷 -->\n        <div class="mb-5">\n            <h2 class="mb-3">可用试卷</h2>\n            <div class="card">\n                <div class="card-body">\n                    <table class="table table-striped table-hover">\n                        <thead>\n                            <tr>\n                                <th>试卷名称</th>\n                                <th>描述</th>\n                                <th>总分</th>\n                                <th>考试时间</th>\n                                <th>操作</th>\n                            </tr>\n                        </thead>\n                        <tbody>\n                            <c:forEach items="${allPapers}" var="paper">\n                                <tr>\n                                    <td>${paper.name}</td>\n                                    <td>${paper.description}</td>\n                                    <td>${paper.totalScore}</td>\n                                    <td>${paper.examTime}分钟</td>\n                                    <td>\n                                        <a href="/exam/start/${paper.id}" class="btn btn-sm btn-primary">开始考试</a>\n                                    </td>\n                                </tr>\n                            </c:forEach>\n                        </tbody>\n                    </table>\n                </div>\n            </div>\n        </div>\n        \n        <!-- 最近考试记录 -->\n        <div>\n            <h2 class="mb-3">最近考试记录</h2>\n            <div class="card">\n                <div class="card-body">\n                    <table class="table table-striped table-hover">\n                        <thead>\n                            <tr>\n                                <th>试卷名称</th>\n                                <th>考试时间</th>\n                                <th>分数</th>\n                                <th>状态</th>\n                                <th>操作</th>\n                            </tr>\n                        </thead>\n                        <tbody>\n                            <c:if test="${empty examRecords}">\n                                <tr>\n                                    <td colspan="5" class="text-center">暂无考试记录</td>\n                                </tr>\n                            </c:if>\n                            <c:forEach items="${examRecords}" var="record" begin="0" end="4">\n                                <tr>\n                                    <td>${record.paperName}</td>\n                                    <td>${record.createTime}</td>\n                                    <td>${record.score}</td>\n                                    <td>\n                                        <c:choose>\n                                            <c:when test="${record.score >= 60}">\n                                                <span class="badge bg-success">通过</span>\n                                            </c:when>\n                                            <c:otherwise>\n                                                <span class="badge bg-danger">未通过</span>\n                                            </c:otherwise>\n                                        </c:choose>\n                                    </td>\n                                    <td>\n                                        <a href="/exam/result/${record.id}" class="btn btn-sm btn-info">查看详情</a>\n                                    </td>\n                                </tr>\n                            </c:forEach>\n                        </tbody>\n                    </table>\n                    <c:if test="${not empty examRecords}">\n                        <a href="/student/examHistory" class="btn btn-sm btn-secondary">查看全部</a>\n                    </c:if>\n                </div>\n            </div>\n        </div>\n    </div>\n    \n    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>\n</body>\n</html>
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<jsp:include page="/WEB-INF/views/common/header.jsp">
+    <jsp:param name="pageTitle" value="学生仪表板 - 考试系统" />
+</jsp:include>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container">
+            <a class="navbar-brand" href="${pageContext.request.contextPath}/student/dashboard">考试系统</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="${pageContext.request.contextPath}/student/dashboard">仪表板</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="${pageContext.request.contextPath}/student/examHistory">考试历史</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="${pageContext.request.contextPath}/student/profile">个人资料</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            ${user.username}
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <li><a class="dropdown-item" href="${pageContext.request.contextPath}/student/profile">个人资料</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="${pageContext.request.contextPath}/logout">退出登录</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="container mt-5">
+        <!-- 统计信息 -->
+        <div class="mb-5">
+            <h2 class="mb-3">统计信息</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card bg-primary text-white">
+                        <div class="card-body">
+                            <h5 class="card-title">已参加考试</h5>
+                            <p class="card-text display-4">${totalExams}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card bg-success text-white">
+                        <div class="card-body">
+                            <h5 class="card-title">通过考试</h5>
+                            <p class="card-text display-4">${passedExams}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card bg-info text-white">
+                        <div class="card-body">
+                            <h5 class="card-title">平均分数</h5>
+                            <p class="card-text display-4">${averageScore}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 可用试卷 -->
+        <div class="mb-5">
+            <h2 class="mb-3">可用试卷</h2>
+            <div class="card">
+                <div class="card-body">
+                    <table class="table table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th>试卷名称</th>
+                                <th>描述</th>
+                                <th>总分</th>
+                                <th>考试时间</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <c:forEach items="${allPapers}" var="paper">
+                                <tr>
+                                    <td>${paper.name}</td>
+                                    <td>${paper.description}</td>
+                                    <td>${paper.totalScore}</td>
+                                    <td>${paper.examTime}分钟</td>
+                                    <td>
+                                        <a href="${pageContext.request.contextPath}/exam/start/${paper.id}" class="btn btn-sm btn-primary">开始考试</a>
+                                    </td>
+                                </tr>
+                            </c:forEach>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 最近考试记录 -->
+        <div>
+            <h2 class="mb-3">最近考试记录</h2>
+            <div class="card">
+                <div class="card-body">
+                    <table class="table table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th>试卷名称</th>
+                                <th>考试时间</th>
+                                <th>分数</th>
+                                <th>状态</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <c:if test="${empty examRecords}">
+                                <tr>
+                                    <td colspan="5" class="text-center">暂无考试记录</td>
+                                </tr>
+                            </c:if>
+                            <c:forEach items="${examRecords}" var="record" begin="0" end="4">
+                                <tr>
+                                    <td>${record.paperName}</td>
+                                    <td>${record.createTime}</td>
+                                    <td>${record.score}</td>
+                                    <td>
+                                        <c:choose>
+                                            <c:when test="${record.score >= 60}">
+                                                <span class="badge bg-success">通过</span>
+                                            </c:when>
+                                            <c:otherwise>
+                                                <span class="badge bg-danger">未通过</span>
+                                            </c:otherwise>
+                                        </c:choose>
+                                    </td>
+                                    <td>
+                                        <a href="${pageContext.request.contextPath}/exam/result/${record.id}" class="btn btn-sm btn-info">查看详情</a>
+                                    </td>
+                                </tr>
+                            </c:forEach>
+                        </tbody>
+                    </table>
+                    <c:if test="${not empty examRecords}">
+                        <a href="${pageContext.request.contextPath}/student/examHistory" class="btn btn-sm btn-secondary">查看全部</a>
+                    </c:if>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -215,15 +215,15 @@ INSERT INTO `menu` (`name`, `path`, `parent_id`, `level`, `sort`, `roles`, `stat
 
 -- 插入题库管理的子菜单
 INSERT INTO `menu` (`name`, `path`, `parent_id`, `level`, `sort`, `roles`, `status`) 
-SELECT '分类管理', '/category/list', id, 2, 1, 'ROLE_TEACHER,ROLE_ADMIN', 1 
+SELECT '分类管理', '/admin/category/list', id, 2, 1, 'ROLE_TEACHER,ROLE_ADMIN', 1 
 FROM `menu` WHERE `name` = '题库管理';
 
 INSERT INTO `menu` (`name`, `path`, `parent_id`, `level`, `sort`, `roles`, `status`) 
-SELECT '题目管理', '/question/list', id, 2, 2, 'ROLE_TEACHER,ROLE_ADMIN', 1 
+SELECT '题目管理', '/admin/question/list', id, 2, 2, 'ROLE_TEACHER,ROLE_ADMIN', 1 
 FROM `menu` WHERE `name` = '题库管理';
 
 INSERT INTO `menu` (`name`, `path`, `parent_id`, `level`, `sort`, `roles`, `status`) 
-SELECT '试卷管理', '/paper/list', id, 2, 3, 'ROLE_TEACHER,ROLE_ADMIN', 1 
+SELECT '试卷管理', '/admin/paper/list', id, 2, 3, 'ROLE_TEACHER,ROLE_ADMIN', 1 
 FROM `menu` WHERE `name` = '题库管理';
 
 -- 管理员专属菜单
@@ -232,5 +232,5 @@ INSERT INTO `menu` (`name`, `path`, `parent_id`, `level`, `sort`, `roles`, `stat
 
 -- 插入系统管理的子菜单
 INSERT INTO `menu` (`name`, `path`, `parent_id`, `level`, `sort`, `roles`, `status`) 
-SELECT '用户管理', '/user/list', id, 2, 1, 'ROLE_ADMIN', 1 
+SELECT '用户管理', '/admin/user/list', id, 2, 1, 'ROLE_ADMIN', 1 
 FROM `menu` WHERE `name` = '系统管理';

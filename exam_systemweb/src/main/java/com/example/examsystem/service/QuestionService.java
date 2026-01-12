@@ -16,6 +16,16 @@ public interface QuestionService extends IService<Question> {
     List<Question> getQuestions(Long categoryId, Integer difficulty, Integer type);
 
     /**
+     * 根据条件分页查询题目列表
+     * @param page 分页信息
+     * @param categoryId 分类ID
+     * @param difficulty 难度
+     * @param type 题目类型
+     * @return 分页题目列表
+     */
+    com.baomidou.mybatisplus.core.metadata.IPage<Question> getQuestionsPage(com.baomidou.mybatisplus.extension.plugins.pagination.Page<Question> page, Long categoryId, Integer difficulty, Integer type);
+
+    /**
      * 添加题目
      * @param question 题目信息
      * @return 添加结果

@@ -1,22 +1,30 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
-<%@ page import="org.springframework.security.core.context.SecurityContextHolder" %>
 <%@ page import="org.springframework.security.core.Authentication" %>
 <%@ page import="org.springframework.security.core.GrantedAuthority" %>
+<%@ page import="org.springframework.security.core.context.SecurityContextHolder" %>
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>首页 - 计算机等级考试在线题库系统</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <jsp:include page="/WEB-INF/views/common/header.jsp">
+        <jsp:param name="pageTitle" value="首页 - 计算机等级考试在线题库系统" />
+    </jsp:include>
     <style>
         .sidebar {
             height: 100vh;
-            background-color: #2c3e50;
+            width: 250px;
+            background-color: #212529;
             color: white;
             box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            overflow-y: auto;
         }
         .sidebar a {
             color: #ecf0f1;
@@ -25,12 +33,12 @@
             border-radius: 4px;
         }
         .sidebar a:hover {
-            background-color: #34495e;
+            background-color: #8b5cf6;
             color: #ffffff;
             transform: translateX(5px);
         }
         .sidebar a.active {
-            background-color: #3498db;
+            background-color: #8b5cf6;
             color: white;
         }
         .sidebar .nav-link {
@@ -46,7 +54,8 @@
         .content {
             min-height: 100vh;
             background-color: #f8f9fa;
-            padding: 20px;
+            padding: 80px 20px 20px 20px;
+            margin-left: 250px;
         }
         .card {
             margin-bottom: 24px;
@@ -76,31 +85,31 @@
         }
         /* 顶部导航栏样式 */
         .navbar {
-            background-color: #ffffff;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-            border-bottom: 1px solid #e9ecef;
+            background-color: #8b5cf6;
+            box-shadow: 0 2px 10px rgba(139, 92, 246, 0.3);
+            border-bottom: 1px solid #8b5cf6;
         }
         .navbar-brand {
-            color: #2c3e50;
+            color: #ffffff;
             font-weight: 700;
             font-size: 1.25rem;
         }
         .navbar-brand:hover {
-            color: #3498db;
+            color: #e0e7ff;
         }
         .navbar-nav .nav-link {
-            color: #2c3e50;
+            color: #ffffff;
             font-weight: 500;
         }
         .navbar-nav .nav-link:hover {
-            color: #3498db;
+            color: #e0e7ff;
         }
         .navbar-nav .nav-link.active {
-            color: #3498db;
+            color: #e0e7ff;
             font-weight: 600;
         }
         .navbar-text {
-            color: #7f8c8d;
+            color: #e0e7ff;
             font-size: 0.9rem;
         }
         
@@ -130,15 +139,31 @@
             font-size: 0.875rem;
         }
         
+        /* 紫色主题颜色定义 */
+        .bg-purple { background-color: #8b5cf6; }
+        .text-purple { color: #8b5cf6; }
+        .border-purple { border-color: #8b5cf6; }
+        .bg-indigo { background-color: #6366f1; }
+        .text-indigo { color: #6366f1; }
+        .border-indigo { border-color: #6366f1; }
+        .bg-pink { background-color: #ec4899; }
+        .text-pink { color: #ec4899; }
+        .border-pink { border-color: #ec4899; }
+        .bg-teal { background-color: #14b8a6; }
+        .text-teal { color: #14b8a6; }
+        .border-teal { border-color: #14b8a6; }
+        
         /* 响应式调整 */
         @media (max-width: 768px) {
             .sidebar {
                 height: auto;
+                width: 100%;
                 position: relative;
             }
             
             .content {
                 margin-left: 0;
+                padding: 10px;
             }
             
             .row.g-4 > div {
@@ -177,33 +202,80 @@
                 </div>
                 <nav class="nav flex-column p-2">
                     <!-- 动态菜单 -->
-                    <c:forEach var="menu" items="${menus}">
-                        <c:if test="${menu.path.isEmpty()}">
-                            <!-- 主菜单 -->
-                            <div class="fw-bold p-2 mt-2">
-                                <i class="fa <c:if test='${menu.name == "首页"}'>fa-home</c:if><c:if test='${menu.name == "考试中心"}'>fa-file-text</c:if><c:if test='${menu.name == "题库管理"}'>fa-book</c:if><c:if test='${menu.name == "系统管理"}'>fa-cog</c:if> me-2"></i>
-                                ${menu.name}
-                            </div>
-                            <!-- 子菜单 -->
-                            <c:if test="${not empty menu.children}">
-                                <div class="ms-3">
-                                    <c:forEach var="subMenu" items="${menu.children}">
-                                        <a class="nav-link p-2" href="${pageContext.request.contextPath}${subMenu.path}">
-                                    <i class="fa <c:if test='${subMenu.name == "分类管理"}'>fa-list</c:if><c:if test='${subMenu.name == "题目管理"}'>fa-question-circle</c:if><c:if test='${subMenu.name == "试卷管理"}'>fa-file-pdf-o</c:if><c:if test='${subMenu.name == "用户管理"}'>fa-users</c:if> me-2"></i>
-                                    ${subMenu.name}
-                                </a>
-                                    </c:forEach>
+                    <c:if test="${not empty menus}">
+                        <c:forEach var="menu" items="${menus}">
+                            <c:set var="menuPath" value="${menu.path}" />
+                            <c:set var="menuName" value="${menu.name}" />
+                            <c:set var="hasChildren" value="${not empty menu.children}" />
+                            
+                            <c:if test="${empty menuPath}">
+                                <!-- 主菜单 -->
+                                <div class="fw-bold p-2 mt-2 cursor-pointer" onclick="toggleMenu(this)">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <i class="fa me-2">
+                                                <c:if test='${menuName == "首页"}'>1</c:if>
+                                                <c:if test='${menuName == "考试中心"}'>2</c:if>
+                                                <c:if test='${menuName == "题库管理"}'>3</c:if>
+                                                <c:if test='${menuName == "系统管理"}'>4</c:if>
+                                            </i>
+                                            ${menuName}
+                                        </div>
+                                        <c:if test="${hasChildren}">
+                                            <i class="fa fa-angle-down text-xs"></i>
+                                        </c:if>
+                                    </div>
                                 </div>
+                                <!-- 子菜单 -->
+                                <c:if test="${hasChildren}">
+                                    <div class="ms-3 sub-menu" id="submenu-${menu.id}">
+                                        <c:forEach var="subMenu" items="${menu.children}">
+                                            <c:set var="subMenuPath" value="${subMenu.path}" />
+                                            <c:set var="subMenuName" value="${subMenu.name}" />
+                                            <a class="nav-link p-2" href="${pageContext.request.contextPath}${subMenuPath}">
+                                                <i class="fa me-2">
+                                                    <c:if test='${subMenuName == "分类管理"}'>1</c:if>
+                                                    <c:if test='${subMenuName == "题目管理"}'>2</c:if>
+                                                    <c:if test='${subMenuName == "试卷管理"}'>3</c:if>
+                                                    <c:if test='${subMenuName == "用户管理"}'>4</c:if>
+                                                </i>
+                                                ${subMenuName}
+                                            </a>
+                                        </c:forEach>
+                                    </div>
+                                </c:if>
                             </c:if>
-                        </c:if>
-                        <c:if test="${not menu.path.isEmpty()}">
-                            <!-- 一级菜单 -->
-                            <a class="nav-link p-2" href="${pageContext.request.contextPath}${menu.path}">
-                                <i class="fa <c:if test='${menu.name == "首页"}'>fa-home</c:if><c:if test='${menu.name == "考试中心"}'>fa-file-text</c:if><c:if test='${menu.name == "个人资料"}'>fa-user</c:if><c:if test='${menu.name == "退出登录"}'>fa-sign-out</c:if> me-2"></i>
-                                ${menu.name}
-                            </a>
-                        </c:if>
-                    </c:forEach>
+                            <c:if test="${not empty menuPath}">
+                                <!-- 一级菜单 -->
+                                <a class="nav-link p-2" href="${pageContext.request.contextPath}${menuPath}">
+                                    <i class="fa me-2">
+                                        <c:if test='${menuName == "首页"}'>5</c:if>
+                                        <c:if test='${menuName == "考试中心"}'>6</c:if>
+                                        <c:if test='${menuName == "个人资料"}'>7</c:if>
+                                        <c:if test='${menuName == "退出登录"}'>8</c:if>
+                                    </i>
+                                    ${menuName}
+                                </a>
+                            </c:if>
+                        </c:forEach>
+                    </c:if>
+                    
+                    <!-- 代码生成菜单 -->
+                    <div class="fw-bold p-2 mt-2">
+                        <i class="fa fa-code me-2"></i>
+                        代码生成
+                    </div>
+                    <div class="ms-3">
+                        <a class="nav-link p-2" href="${pageContext.request.contextPath}/code/generate">
+                            <i class="fa fa-magic me-2"></i>自动生成代码
+                        </a>
+                        <a class="nav-link p-2" href="${pageContext.request.contextPath}/code/template">
+                            <i class="fa fa-file-code-o me-2"></i>模板管理
+                        </a>
+                        <a class="nav-link p-2" href="${pageContext.request.contextPath}/code/history">
+                            <i class="fa fa-history me-2"></i>生成历史
+                        </a>
+                    </div>
                     
                     <!-- 固定菜单 -->
                     <div class="border-top mt-3 pt-2">
@@ -220,7 +292,7 @@
             <!-- 主内容区域 -->
             <div class="col-md-10 content p-4">
                 <!-- 顶部导航栏 -->
-                <nav class="navbar navbar-expand-lg navbar-light mb-4">
+                <nav class="navbar navbar-expand-lg navbar-light fixed-top mb-4">
                     <div class="container-fluid">
                         <a class="navbar-brand" href="${pageContext.request.contextPath}/">
                             <i class="fa fa-graduation-cap me-2"></i>计算机等级考试在线题库系统
@@ -232,10 +304,15 @@
                                         <i class="fa fa-home me-1"></i>首页
                                     </a>
                                 </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="${pageContext.request.contextPath}/code/generate">
+                                        <i class="fa fa-code me-1"></i>代码生成
+                                    </a>
+                                </li>
                             </ul>
                             <div class="d-flex align-items-center">
                                 <div class="dropdown me-3">
-                                    <button class="btn btn-outline-primary btn-sm dropdown-toggle" type="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <button class="btn btn-outline-light btn-sm dropdown-toggle" type="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
                                         <i class="fa fa-user-circle-o me-1"></i><%= username %>
                                     </button>
                                     <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
@@ -304,6 +381,66 @@
                                     </div>
                                 </div>
                                 <h2 class="card-text text-info fw-bold">156</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 代码生成统计卡片 -->
+                <div class="row g-4 mt-4">
+                    <div class="col-md-3">
+                        <div class="card h-100 border-purple shadow-sm">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h5 class="card-title text-muted">已生成代码</h5>
+                                    <div class="bg-purple bg-opacity-10 p-3 rounded-circle">
+                                        <i class="fa fa-code text-purple fa-2x"></i>
+                                    </div>
+                                </div>
+                                <h2 class="card-text text-purple fw-bold">527</h2>
+                                <p class="card-text text-sm text-muted mt-2">个文件</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card h-100 border-indigo shadow-sm">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h5 class="card-title text-muted">生成模板</h5>
+                                    <div class="bg-indigo bg-opacity-10 p-3 rounded-circle">
+                                        <i class="fa fa-file-code-o text-indigo fa-2x"></i>
+                                    </div>
+                                </div>
+                                <h2 class="card-text text-indigo fw-bold">8</h2>
+                                <p class="card-text text-sm text-muted mt-2">套模板</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card h-100 border-pink shadow-sm">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h5 class="card-title text-muted">今日生成</h5>
+                                    <div class="bg-pink bg-opacity-10 p-3 rounded-circle">
+                                        <i class="fa fa-magic text-pink fa-2x"></i>
+                                    </div>
+                                </div>
+                                <h2 class="card-text text-pink fw-bold">12</h2>
+                                <p class="card-text text-sm text-muted mt-2">次生成</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card h-100 border-teal shadow-sm">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h5 class="card-title text-muted">生成历史</h5>
+                                    <div class="bg-teal bg-opacity-10 p-3 rounded-circle">
+                                        <i class="fa fa-history text-teal fa-2x"></i>
+                                    </div>
+                                </div>
+                                <h2 class="card-text text-teal fw-bold">186</h2>
+                                <p class="card-text text-sm text-muted mt-2">条记录</p>
                             </div>
                         </div>
                     </div>
@@ -483,5 +620,37 @@
     </div>
     
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // 菜单折叠功能
+        function toggleMenu(menuElement) {
+            const subMenu = menuElement.nextElementSibling;
+            const icon = menuElement.querySelector('.fa-angle-down');
+            
+            if (subMenu && subMenu.classList.contains('sub-menu')) {
+                if (subMenu.style.display === 'none' || subMenu.style.display === '') {
+                    subMenu.style.display = 'block';
+                    if (icon) {
+                        icon.classList.remove('fa-angle-up');
+                        icon.classList.add('fa-angle-down');
+                    }
+                } else {
+                    subMenu.style.display = 'none';
+                    if (icon) {
+                        icon.classList.remove('fa-angle-down');
+                        icon.classList.add('fa-angle-up');
+                    }
+                }
+            }
+        }
+        
+        // 初始化菜单状态
+        document.addEventListener('DOMContentLoaded', function() {
+            // 默认展开第一个菜单
+            const firstMenu = document.querySelector('.fw-bold.cursor-pointer');
+            if (firstMenu) {
+                toggleMenu(firstMenu);
+            }
+        });
+    </script>
 </body>
 </html>

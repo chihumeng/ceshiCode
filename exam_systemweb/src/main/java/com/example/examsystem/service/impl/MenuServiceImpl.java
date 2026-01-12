@@ -34,6 +34,19 @@ public class MenuServiceImpl extends ServiceImpl<MenuMapper, Menu> implements Me
         
         return allMenus.stream()
                 .filter(menu -> menu.getRoles() != null && menu.getRoles().contains(roleToCheck))
+                .map(menu -> {
+                    // 为管理员和教师角色的菜单路径添加/admin前缀
+                    if (roleToCheck.equals("ROLE_ADMIN") || roleToCheck.equals("ROLE_TEACHER")) {
+                        // 只修改分类管理、题目管理、试卷管理和用户管理的路径
+                        if (menu.getName().equals("分类管理") || menu.getName().equals("题目管理") || 
+                            menu.getName().equals("试卷管理") || menu.getName().equals("用户管理")) {
+                            if (!menu.getPath().startsWith("/admin")) {
+                                menu.setPath("/admin" + menu.getPath());
+                            }
+                        }
+                    }
+                    return menu;
+                })
                 .collect(Collectors.toList());
     }
 
