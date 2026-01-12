@@ -121,9 +121,9 @@ CREATE TABLE IF NOT EXISTS `answer_record` (
   FOREIGN KEY (`question_id`) REFERENCES `question` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='答题记录表';
 
--- 插入初始管理员用户（密码：admin123）
+-- 插入初始管理员用户（密码：123456）
 INSERT INTO `user` (`username`, `password`, `real_name`, `role`, `status`) VALUES
-('admin', '$2a$10$7J5y5f5z5x5v5u5t5s5r5q5p5o5n5m5l5k5j5i5h5g5f5e5d5c5b5a', '系统管理员', 'ROLE_ADMIN', 1);
+('admin', '$2a$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', '系统管理员', 'ROLE_ADMIN', 1);
 
 -- 插入初始教师用户（密码：teacher123）
 INSERT INTO `user` (`username`, `password`, `real_name`, `role`, `status`) VALUES
@@ -165,3 +165,72 @@ INSERT INTO `paper_question` (`paper_id`, `question_id`, `question_score`, `sort
 (1, 5, 20.0, 3),
 (2, 2, 15.0, 1),
 (2, 6, 30.0, 2);
+
+-- 角色表
+CREATE TABLE IF NOT EXISTS `role` (
+  `id` BIGINT NOT NULL AUTO_INCREMENT COMMENT '角色ID',
+  `name` VARCHAR(50) NOT NULL COMMENT '角色名称',
+  `code` VARCHAR(50) NOT NULL UNIQUE COMMENT '角色代码',
+  `description` VARCHAR(200) COMMENT '角色描述',
+  `status` INT NOT NULL DEFAULT 1 COMMENT '状态：1-启用，0-禁用',
+  `create_time` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `update_time` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='角色表';
+
+-- 菜单表
+CREATE TABLE IF NOT EXISTS `menu` (
+  `id` BIGINT NOT NULL AUTO_INCREMENT COMMENT '菜单ID',
+  `name` VARCHAR(50) NOT NULL COMMENT '菜单名称',
+  `path` VARCHAR(100) NOT NULL COMMENT '菜单路径',
+  `parent_id` BIGINT DEFAULT 0 COMMENT '父菜单ID，0表示顶级菜单',
+  `level` INT NOT NULL DEFAULT 1 COMMENT '菜单级别',
+  `sort` INT NOT NULL DEFAULT 0 COMMENT '排序',
+  `roles` VARCHAR(200) COMMENT '可访问角色，多个角色用逗号分隔',
+  `status` INT NOT NULL DEFAULT 1 COMMENT '状态：1-启用，0-禁用',
+  `create_time` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `update_time` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  PRIMARY KEY (`id`),
+  INDEX `idx_parent_id` (`parent_id`),
+  INDEX `idx_level` (`level`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='菜单表';
+
+-- 插入初始角色数据
+INSERT INTO `role` (`name`, `code`, `description`, `status`) VALUES
+('学生', 'ROLE_STUDENT', '学生角色，可参加考试', 1),
+('教师', 'ROLE_TEACHER', '教师角色，可管理题库和试卷', 1),
+('管理员', 'ROLE_ADMIN', '管理员角色，可管理系统所有功能', 1);
+
+-- 插入初始菜单数据
+-- 公共菜单（所有角色可见）
+INSERT INTO `menu` (`name`, `path`, `parent_id`, `level`, `sort`, `roles`, `status`) VALUES
+('首页', '', 0, 1, 1, 'ROLE_STUDENT,ROLE_TEACHER,ROLE_ADMIN', 1),
+('考试中心', '/exam/list', 0, 1, 2, 'ROLE_STUDENT,ROLE_TEACHER,ROLE_ADMIN', 1),
+('个人资料', '/user/profile', 0, 1, 6, 'ROLE_STUDENT,ROLE_TEACHER,ROLE_ADMIN', 1),
+('退出登录', '/logout', 0, 1, 7, 'ROLE_STUDENT,ROLE_TEACHER,ROLE_ADMIN', 1);
+
+-- 管理菜单（教师和管理员可见）
+INSERT INTO `menu` (`name`, `path`, `parent_id`, `level`, `sort`, `roles`, `status`) VALUES
+('题库管理', '', 0, 1, 3, 'ROLE_TEACHER,ROLE_ADMIN', 1);
+
+-- 插入题库管理的子菜单
+INSERT INTO `menu` (`name`, `path`, `parent_id`, `level`, `sort`, `roles`, `status`) 
+SELECT '分类管理', '/category/list', id, 2, 1, 'ROLE_TEACHER,ROLE_ADMIN', 1 
+FROM `menu` WHERE `name` = '题库管理';
+
+INSERT INTO `menu` (`name`, `path`, `parent_id`, `level`, `sort`, `roles`, `status`) 
+SELECT '题目管理', '/question/list', id, 2, 2, 'ROLE_TEACHER,ROLE_ADMIN', 1 
+FROM `menu` WHERE `name` = '题库管理';
+
+INSERT INTO `menu` (`name`, `path`, `parent_id`, `level`, `sort`, `roles`, `status`) 
+SELECT '试卷管理', '/paper/list', id, 2, 3, 'ROLE_TEACHER,ROLE_ADMIN', 1 
+FROM `menu` WHERE `name` = '题库管理';
+
+-- 管理员专属菜单
+INSERT INTO `menu` (`name`, `path`, `parent_id`, `level`, `sort`, `roles`, `status`) VALUES
+('系统管理', '', 0, 1, 4, 'ROLE_ADMIN', 1);
+
+-- 插入系统管理的子菜单
+INSERT INTO `menu` (`name`, `path`, `parent_id`, `level`, `sort`, `roles`, `status`) 
+SELECT '用户管理', '/user/list', id, 2, 1, 'ROLE_ADMIN', 1 
+FROM `menu` WHERE `name` = '系统管理';

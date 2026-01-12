@@ -20,6 +20,10 @@ public class User implements Serializable {
 
     private String email;
 
+    private String realName;
+
+    private String phone;
+
     private String role;
 
     private Integer status;
@@ -58,6 +62,22 @@ public class User implements Serializable {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public String getRealName() {
+        return realName;
+    }
+
+    public void setRealName(String realName) {
+        this.realName = realName;
+    }
+
+    public String getPhone() {
+        return phone;
+    }
+
+    public void setPhone(String phone) {
+        this.phone = phone;
     }
 
     public String getRole() {

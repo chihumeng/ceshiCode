@@ -30,6 +30,11 @@ public class UserDetailsServiceImpl implements UserDetailsService {
             throw new UsernameNotFoundException("用户不存在");
         }
 
+        // 检查用户是否被禁用
+        if (user.getStatus() == 0) {
+            throw new UsernameNotFoundException("账号已被禁用");
+        }
+
         // 构建用户权限列表
         List<SimpleGrantedAuthority> authorities = new ArrayList<>();
         authorities.add(new SimpleGrantedAuthority("ROLE_" + user.getRole().toUpperCase()));

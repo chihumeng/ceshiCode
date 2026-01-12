@@ -128,8 +128,9 @@
     <script>
         // 考试倒计时功能
         window.onload = function() {
-            // 这里可以根据实际情况设置考试时长，暂时使用120分钟
-            var totalSeconds = 120 * 60;
+            // 从Paper对象获取考试时长（分钟），默认120分钟
+            var examTime = ${paper.examTime != null ? paper.examTime : 120};
+            var totalSeconds = examTime * 60;
             var timerElement = document.getElementById('timer');
             
             var timer = setInterval(function() {

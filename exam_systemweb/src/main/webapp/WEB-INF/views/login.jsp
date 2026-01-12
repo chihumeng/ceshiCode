@@ -35,7 +35,7 @@
                 </div>
             </c:if>
             
-            <form action="/login" method="post">
+            <form action="${pageContext.request.contextPath}/login" method="post">
                 <div class="mb-3">
                     <label for="username" class="form-label">用户名</label>
                     <input type="text" class="form-control" id="username" name="username" required>
@@ -52,7 +52,7 @@
             </form>
             
             <div class="mt-3 text-center">
-                <p>还没有账号？<a href="/register">立即注册</a></p>
+                <p>还没有账号？<a href="${pageContext.request.contextPath}/register">立即注册</a></p>
             </div>
         </div>
     </div>

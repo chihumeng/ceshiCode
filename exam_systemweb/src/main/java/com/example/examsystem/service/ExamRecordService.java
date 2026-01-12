@@ -6,6 +6,7 @@ import com.example.examsystem.entity.Paper;
 
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 
 public interface ExamRecordService extends IService<ExamRecord> {
     /**
@@ -44,4 +45,24 @@ public interface ExamRecordService extends IService<ExamRecord> {
      * @return 是否已过期
      */
     boolean isExamExpired(ExamRecord examRecord, Paper paper);
+
+    /**
+     * 统计试卷的考试结果
+     * @param paperId 试卷ID
+     * @return 统计结果
+     */
+    Map<String, Object> getPaperExamStatistics(Long paperId);
+
+    /**
+     * 获取试卷的所有考试记录
+     * @param paperId 试卷ID
+     * @return 考试记录列表
+     */
+    List<ExamRecord> getExamRecordsByPaperId(Long paperId);
+
+    /**
+     * 获取所有试卷的考试统计
+     * @return 统计结果列表
+     */
+    List<Map<String, Object>> getAllPapersExamStatistics();
 }

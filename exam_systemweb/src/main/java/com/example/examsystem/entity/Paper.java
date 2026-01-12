@@ -1,6 +1,7 @@
 package com.example.examsystem.entity;
 
 import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 
@@ -18,15 +19,20 @@ public class Paper implements Serializable {
 
     private String description;
 
-    private Integer totalScore;
+    @TableField("total_score")
+    private Double totalScore;
 
+    @TableField("duration")
     private Integer examTime;
 
+    @TableField("creator_id")
     private Long createBy;
 
     private Date createTime;
 
     private Date updateTime;
+
+    private Integer status;
 
     public Long getId() {
         return id;
@@ -52,11 +58,11 @@ public class Paper implements Serializable {
         this.description = description;
     }
 
-    public Integer getTotalScore() {
+    public Double getTotalScore() {
         return totalScore;
     }
 
-    public void setTotalScore(Integer totalScore) {
+    public void setTotalScore(Double totalScore) {
         this.totalScore = totalScore;
     }
 
@@ -90,5 +96,13 @@ public class Paper implements Serializable {
 
     public void setUpdateTime(Date updateTime) {
         this.updateTime = updateTime;
+    }
+
+    public Integer getStatus() {
+        return status;
+    }
+
+    public void setStatus(Integer status) {
+        this.status = status;
     }
 }

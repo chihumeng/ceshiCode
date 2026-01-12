@@ -49,4 +49,23 @@ public interface QuestionService extends IService<Question> {
      * @return 题目数量
      */
     long countByCategoryId(Long categoryId);
+
+    /**
+     * 根据条件随机获取指定数量的题目
+     * @param categoryId 分类ID
+     * @param difficulty 难度
+     * @param type 题目类型
+     * @param count 题目数量
+     * @return 随机题目列表
+     */
+    List<Question> getRandomQuestions(Long categoryId, Integer difficulty, Integer type, Integer count);
+
+    /**
+     * 根据条件统计题目数量
+     * @param categoryId 分类ID
+     * @param difficulty 难度
+     * @param type 题目类型
+     * @return 题目数量
+     */
+    long countQuestions(Long categoryId, Integer difficulty, Integer type);
 }

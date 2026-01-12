@@ -63,4 +63,44 @@ public class QuestionServiceImpl extends ServiceImpl<QuestionMapper, Question> i
         queryWrapper.eq("category_id", categoryId);
         return baseMapper.selectCount(queryWrapper);
     }
+
+    @Override
+    public List<Question> getRandomQuestions(Long categoryId, Integer difficulty, Integer type, Integer count) {
+        QueryWrapper<Question> queryWrapper = new QueryWrapper<>();
+        
+        if (categoryId != null && categoryId != 0) {
+            queryWrapper.eq("category_id", categoryId);
+        }
+        
+        if (difficulty != null && difficulty != 0) {
+            queryWrapper.eq("difficulty", difficulty);
+        }
+        
+        if (type != null && type != 0) {
+            queryWrapper.eq("type", type);
+        }
+        
+        // 使用随机排序并限制数量
+        queryWrapper.last("ORDER BY RAND() LIMIT " + count);
+        return baseMapper.selectList(queryWrapper);
+    }
+
+    @Override
+    public long countQuestions(Long categoryId, Integer difficulty, Integer type) {
+        QueryWrapper<Question> queryWrapper = new QueryWrapper<>();
+        
+        if (categoryId != null && categoryId != 0) {
+            queryWrapper.eq("category_id", categoryId);
+        }
+        
+        if (difficulty != null && difficulty != 0) {
+            queryWrapper.eq("difficulty", difficulty);
+        }
+        
+        if (type != null && type != 0) {
+            queryWrapper.eq("type", type);
+        }
+        
+        return baseMapper.selectCount(queryWrapper);
+    }
 }

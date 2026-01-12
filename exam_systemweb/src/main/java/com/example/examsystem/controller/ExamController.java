@@ -6,6 +6,7 @@ import com.example.examsystem.entity.Paper;
 import com.example.examsystem.entity.PaperQuestion;
 import com.example.examsystem.entity.Question;
 import com.example.examsystem.service.AnswerRecordService;
+import com.example.examsystem.service.EmailService;
 import com.example.examsystem.service.ExamRecordService;
 import com.example.examsystem.service.PaperService;
 import com.example.examsystem.service.QuestionService;
@@ -41,6 +42,9 @@ public class ExamController {
     
     @Resource
     private UserService userService;
+    
+    @Resource
+    private EmailService emailService;
 
     // 考试列表页面
     @GetMapping("/list")
@@ -117,7 +121,7 @@ public class ExamController {
             
             // 判断是否正确
             int isCorrect = correctAnswer.equalsIgnoreCase(userAnswer) ? 1 : 0;
-            int score = isCorrect * paperQuestion.getScore();
+            int score = isCorrect * (int) paperQuestion.getScore().doubleValue();
             totalScore += score;
             
             // 创建答题记录
@@ -135,6 +139,25 @@ public class ExamController {
         
         // 提交考试
         examRecordService.submitExam(examRecordId, totalScore);
+        
+        // 获取用户信息，发送考试结果邮件通知
+        Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        String username = ((UserDetails) principal).getUsername();
+        User user = userService.findByUsername(username);
+        Paper paper = paperService.getById(paperId);
+        
+        // 如果用户有邮箱，则发送考试结果通知
+        if (user.getEmail() != null && !user.getEmail().isEmpty()) {
+            boolean passStatus = totalScore >= 60; // 假设60分为及格分数
+            emailService.sendExamResultNotification(
+                user.getEmail(),
+                user.getUsername(),
+                paper.getName(),
+                totalScore,
+                (int) paper.getTotalScore().doubleValue(),
+                passStatus
+            );
+        }
         
         return "redirect:/exam/result/" + examRecordId;
     }

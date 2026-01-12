@@ -7,6 +7,8 @@ import com.example.examsystem.entity.PaperQuestion;
 import com.example.examsystem.mapper.PaperMapper;
 import com.example.examsystem.mapper.PaperQuestionMapper;
 import com.example.examsystem.service.PaperService;
+import com.example.examsystem.service.QuestionService;
+import com.example.examsystem.entity.Question;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -20,6 +22,9 @@ public class PaperServiceImpl extends ServiceImpl<PaperMapper, Paper> implements
 
     @Resource
     private PaperQuestionMapper paperQuestionMapper;
+    
+    @Resource
+    private QuestionService questionService;
 
     @Override
     public List<Paper> getAllPapers() {
@@ -112,6 +117,7 @@ public class PaperServiceImpl extends ServiceImpl<PaperMapper, Paper> implements
     }
 
     @Override
+    @Transactional
     public Long autoGeneratePaper(Paper paper, Map<String, Object> questionConfig) {
         // 设置创建时间和更新时间
         Date now = new Date();
@@ -123,8 +129,41 @@ public class PaperServiceImpl extends ServiceImpl<PaperMapper, Paper> implements
             return null;
         }
         
-        // 这里需要根据questionConfig自动生成试卷题目，目前只是简单实现
-        // 实际项目中需要根据题目类型、难度、数量等条件从题库中随机选择题目
+        // 获取题目配置列表
+        @SuppressWarnings("unchecked")
+        List<Map<String, Object>> questionsConfig = (List<Map<String, Object>>) questionConfig.get("questions");
+        if (questionsConfig == null || questionsConfig.isEmpty()) {
+            return paper.getId();
+        }
+        
+        int sort = 1; // 题目排序
+        for (Map<String, Object> config : questionsConfig) {
+            Long categoryId = (Long) config.get("categoryId");
+            Integer type = (Integer) config.get("type");
+            Integer difficulty = (Integer) config.get("difficulty");
+            Integer count = (Integer) config.get("count");
+            Integer score = (Integer) config.get("score");
+            
+            // 检查题目数量是否足够
+            long availableCount = questionService.countQuestions(categoryId, difficulty, type);
+            if (availableCount < count) {
+                throw new RuntimeException("题目数量不足：类型 " + type + " 难度 " + difficulty + " 可用：" + availableCount + " 需要：" + count);
+            }
+            
+            // 随机获取题目
+            List<Question> questions = questionService.getRandomQuestions(categoryId, difficulty, type, count);
+            
+            // 将题目添加到试卷中
+            for (Question question : questions) {
+                PaperQuestion paperQuestion = new PaperQuestion();
+                paperQuestion.setPaperId(paper.getId());
+                paperQuestion.setQuestionId(question.getId());
+                paperQuestion.setScore(score.doubleValue());
+                paperQuestion.setSort(sort++);
+                
+                paperQuestionMapper.insert(paperQuestion);
+            }
+        }
         
         return paper.getId();
     }

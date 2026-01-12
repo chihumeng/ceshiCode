@@ -18,7 +18,8 @@ public class PaperQuestion implements Serializable {
 
     private Long questionId;
 
-    private Integer score;
+    @TableField("question_score")
+    private Double score;
 
     private Integer sort;
 
@@ -49,11 +50,11 @@ public class PaperQuestion implements Serializable {
         this.questionId = questionId;
     }
 
-    public Integer getScore() {
+    public Double getScore() {
         return score;
     }
 
-    public void setScore(Integer score) {
+    public void setScore(Double score) {
         this.score = score;
     }
 
