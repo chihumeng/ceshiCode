@@ -3,3 +3,72 @@
 2026-01-13 09:46:36.445 [main] INFO  com.example.examsystem.ExamSystemApplication - Started ExamSystemApplication in 2.177 seconds (JVM running for 2.931)
 2026-01-13 09:46:36.515 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
 2026-01-13 09:46:36.650 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-01-13 09:55:25.368 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-01-13 09:55:25.397 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-01-13 09:55:32.766 [main] INFO  com.example.examsystem.ExamSystemApplication - Starting ExamSystemApplication using Java 17.0.12 on chihumeng with PID 32604 (E:\ceshiAIcode\ceshi\exam_systemweb\target\classes started by 18395 in E:\ceshiAIcode\ceshi)
+2026-01-13 09:55:32.767 [main] INFO  com.example.examsystem.ExamSystemApplication - No active profile set, falling back to 1 default profile: "default"
+2026-01-13 09:55:34.641 [main] WARN  o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Failed to start bean 'webServerStartStop'; nested exception is org.springframework.boot.web.server.PortInUseException: Port 8081 is already in use
+2026-01-13 09:55:34.670 [main] ERROR o.s.b.diagnostics.LoggingFailureAnalysisReporter - 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Web server failed to start. Port 8081 was already in use.
+
+Action:
+
+Identify and stop the process that's listening on port 8081 or configure this application to listen on another port.
+
+2026-01-13 10:00:50.936 [main] INFO  com.example.examsystem.ExamSystemApplication - Starting ExamSystemApplication using Java 17.0.12 on chihumeng with PID 18644 (E:\ceshiAIcode\ceshi\exam_systemweb\target\classes started by 18395 in E:\ceshiAIcode\ceshi)
+2026-01-13 10:00:50.937 [main] INFO  com.example.examsystem.ExamSystemApplication - No active profile set, falling back to 1 default profile: "default"
+2026-01-13 10:00:52.810 [main] INFO  com.example.examsystem.ExamSystemApplication - Started ExamSystemApplication in 2.301 seconds (JVM running for 3.196)
+2026-01-13 10:00:52.892 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-01-13 10:00:53.038 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-01-13 10:10:07.072 [main] INFO  com.example.examsystem.ExamSystemApplication - Starting ExamSystemApplication using Java 17.0.12 on chihumeng with PID 28092 (E:\ceshiAIcode\ceshi\exam_systemweb\target\classes started by 18395 in E:\ceshiAIcode\ceshi)
+2026-01-13 10:10:07.074 [main] INFO  com.example.examsystem.ExamSystemApplication - No active profile set, falling back to 1 default profile: "default"
+2026-01-13 10:10:08.937 [main] INFO  com.example.examsystem.ExamSystemApplication - Started ExamSystemApplication in 2.279 seconds (JVM running for 3.067)
+2026-01-13 10:10:09.015 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-01-13 10:10:09.153 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-01-13 10:10:24.786 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-01-13 10:10:24.797 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-01-13 10:33:32.647 [main] INFO  com.example.examsystem.ExamSystemApplication - Starting ExamSystemApplication using Java 17.0.12 on chihumeng with PID 32624 (E:\ceshiAIcode\ceshi\exam_systemweb\target\classes started by 18395 in E:\ceshiAIcode\ceshi)
+2026-01-13 10:33:32.650 [main] INFO  com.example.examsystem.ExamSystemApplication - No active profile set, falling back to 1 default profile: "default"
+2026-01-13 10:33:34.406 [main] INFO  com.example.examsystem.ExamSystemApplication - Started ExamSystemApplication in 2.143 seconds (JVM running for 2.849)
+2026-01-13 10:33:34.480 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-01-13 10:33:34.613 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-01-13 10:34:30.429 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-01-13 10:34:30.445 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-01-13 10:59:41.317 [main] INFO  com.example.examsystem.ExamSystemApplication - Starting ExamSystemApplication using Java 17.0.12 on chihumeng with PID 24976 (E:\ceshiAIcode\ceshi\exam_systemweb\target\classes started by 18395 in E:\ceshiAIcode\ceshi)
+2026-01-13 10:59:41.320 [main] INFO  com.example.examsystem.ExamSystemApplication - No active profile set, falling back to 1 default profile: "default"
+2026-01-13 10:59:43.298 [main] WARN  o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Failed to start bean 'webServerStartStop'; nested exception is org.springframework.boot.web.server.PortInUseException: Port 8081 is already in use
+2026-01-13 10:59:43.324 [main] ERROR o.s.b.diagnostics.LoggingFailureAnalysisReporter - 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Web server failed to start. Port 8081 was already in use.
+
+Action:
+
+Identify and stop the process that's listening on port 8081 or configure this application to listen on another port.
+
+2026-01-13 10:59:54.676 [main] INFO  com.example.examsystem.ExamSystemApplication - Starting ExamSystemApplication using Java 17.0.12 on chihumeng with PID 33392 (E:\ceshiAIcode\ceshi\exam_systemweb\target\classes started by 18395 in E:\ceshiAIcode\ceshi)
+2026-01-13 10:59:54.679 [main] INFO  com.example.examsystem.ExamSystemApplication - No active profile set, falling back to 1 default profile: "default"
+2026-01-13 10:59:56.661 [main] INFO  com.example.examsystem.ExamSystemApplication - Started ExamSystemApplication in 2.404 seconds (JVM running for 3.136)
+2026-01-13 10:59:56.739 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-01-13 10:59:56.882 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-01-13 11:00:04.093 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-01-13 11:00:04.104 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-01-13 17:32:53.004 [main] INFO  com.example.examsystem.ExamSystemApplication - Starting ExamSystemApplication using Java 17.0.12 on chihumeng with PID 36964 (E:\ceshiAIcode\ceshi\exam_systemweb\target\classes started by 18395 in E:\ceshiAIcode\ceshi)
+2026-01-13 17:32:53.007 [main] INFO  com.example.examsystem.ExamSystemApplication - No active profile set, falling back to 1 default profile: "default"
+2026-01-13 17:32:55.092 [main] INFO  com.example.examsystem.ExamSystemApplication - Started ExamSystemApplication in 2.546 seconds (JVM running for 3.341)
+2026-01-13 17:32:55.158 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-01-13 17:32:55.297 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-01-13 17:33:31.352 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-01-13 17:33:31.370 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.

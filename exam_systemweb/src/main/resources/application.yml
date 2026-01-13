@@ -1,0 +1,135 @@
+spring:
+  application:
+    name: exam_system
+  # 优化类扫描路径，减少启动时间
+  main:
+    # 关闭自动配置报告
+    banner-mode: off
+    # 不允许循环引用
+    allow-circular-references: false
+    # 减少不必要的自动配置
+    lazy-initialization: true
+  # 数据源连接池优化
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/exam_system?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai&autoReconnect=true&rewriteBatchedStatements=true
+    username: root
+    password: 200314
+    # HikariCP连接池优化
+    hikari:
+      # 最大连接数
+      maximum-pool-size: 20
+      # 最小空闲连接数
+      minimum-idle: 5
+      # 连接超时时间
+      connection-timeout: 30000
+      # 连接存活时间
+      max-lifetime: 1800000
+      # 连接测试时间
+      validation-timeout: 3000
+      # 空闲连接超时时间
+      idle-timeout: 600000
+      # 连接测试SQL
+      connection-test-query: SELECT 1
+  mvc:
+    view:
+      prefix: /WEB-INF/views/
+      suffix: .jsp
+    pathmatch:
+      matching-strategy: ant-path-matcher
+    # 静态资源缓存优化
+    static-path-pattern: /static/**
+  # 静态资源位置配置
+  web:
+    resources:
+      static-locations: classpath:/static/,file:src/main/webapp/static/
+  # 邮件配置
+  mail:
+    host: smtp.qq.com
+    port: 587
+    username: 1839507792@qq.com
+    password: ukinpcxqrequbdad
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+        debug: false
+
+mybatis-plus:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.example.examsystem.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    # 生产环境关闭SQL日志
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+    # 开启二级缓存
+    cache-enabled: true
+    # 优化查询
+    aggressive-lazy-loading: false
+    multiple-result-sets-enabled: true
+    use-column-label: true
+    use-generated-keys: true
+    default-statement-timeout: 30
+  # 分页插件配置
+  global-config:
+    banner: off
+    db-config:
+      id-type: auto
+      logic-delete-field: status
+      logic-delete-value: 0
+      logic-not-delete-value: 1
+
+server:
+  port: 8085
+  servlet:
+    context-path: /exam_system
+    # 会话超时时间
+    session-timeout: 3600s
+  # 线程池优化
+  tomcat:
+    # 最大线程数
+    max-threads: 200
+    # 最小线程数
+    min-spare-threads: 20
+    # 连接超时时间
+    connection-timeout: 30000
+    # 最大连接数
+    max-connections: 8192
+    # 禁用AJP协议
+    ajp:
+      enabled: false
+
+# Swagger 配置暂时注释掉以解决Spring Boot 2.7.x兼容性问题
+# springfox:
+#   documentation:
+#     swagger-ui:
+#       enabled: true
+#       path: /swagger-ui.html
+#     open-api:
+#       enabled: true
+
+# 配置mybatis-plus打印sql日志
+logging:
+  level:
+    root: INFO
+    cc.yunmou: DEBUG
+    c.y.s.m.StatisticsMapper: INFO
+    cc.yunmou.com.mapper.TelcdrInfoMapper: INFO
+    cc.yunmou.shop.mapper.OrderMapper.selectCount: INFO
+    org.springframework: warn
+    org.apache: warn
+    com.baomidou.mybatisplus: INFO
+  file:
+    path: target/
+    file: target/dataworkms.log
+    max-size: 10MB
+  pattern:
+    file: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n"
+
+# JVM参数优化 (可在启动脚本中配置)
+# -Xms256m -Xmx512m -XX:MetaspaceSize=128m -XX:MaxMetaspaceSize=256m
+# -XX:+UseG1GC -XX:MaxGCPauseMillis=200 -XX:+ParallelRefProcEnabled
+# -XX:+PrintGCDetails -XX:+PrintGCDateStamps -Xloggc:logs/gc.log

@@ -219,7 +219,7 @@ SELECT '分类管理', '/admin/category/list', id, 2, 1, 'ROLE_TEACHER,ROLE_ADMI
 FROM `menu` WHERE `name` = '题库管理';
 
 INSERT INTO `menu` (`name`, `path`, `parent_id`, `level`, `sort`, `roles`, `status`) 
-SELECT '题目管理', '/admin/question/list', id, 2, 2, 'ROLE_TEACHER,ROLE_ADMIN', 1 
+SELECT '题目管理', '/question/list', id, 2, 2, 'ROLE_TEACHER,ROLE_ADMIN', 1
 FROM `menu` WHERE `name` = '题库管理';
 
 INSERT INTO `menu` (`name`, `path`, `parent_id`, `level`, `sort`, `roles`, `status`) 
